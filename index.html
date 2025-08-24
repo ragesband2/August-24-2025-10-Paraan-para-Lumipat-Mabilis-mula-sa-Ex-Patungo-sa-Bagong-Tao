@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Reaksiyong Kimikal ng Pag-iwan - Lumipat Mabilis mula sa Ex Patungo sa Bagong Tao</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .reactions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .reaction-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .reaction-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .reaction-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .reaction-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reaction-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .summary-section {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .summary-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .voice-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 12px;
+            height: 12px;
+            background: #ff4444;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+            display: none;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .speaking {
+            display: block !important;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .reactions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💥 Mga Reaksiyong Kimikal ng Pag-iwan 💥</h1>
+            <p class="subtitle">10 Paraan para Lumipat Mabilis mula sa Ex Patungo sa Bagong Tao</p>
+        </header>
+
+        <div class="reactions-grid">
+            <!-- Reaksiyon 1 -->
+            <div class="reaction-card" data-reaction="1">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">1️⃣</div>
+                <div class="reaction-title">🧪 Pagbabago ng Pagtanggi</div>
+                <div class="reaction-description">Pagbubukod ng pagtanggi sa mga sangkap ng pagtanggap. Pagkilala kung ano ang tunay at kung ano ang pantasya.</div>
+            </div>
+
+            <!-- Reaksiyon 2 -->
+            <div class="reaction-card" data-reaction="2">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">2️⃣</div>
+                <div class="reaction-title">🔥 Kumbustiyon ng Galit</div>
+                <div class="reaction-description">Paggamit ng enerhiya ng galit sa produktibong gawain imbes na mapahamak na mga kaisipan.</div>
+            </div>
+
+            <!-- Reaksiyon 3 -->
+            <div class="reaction-card" data-reaction="3">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">3️⃣</div>
+                <div class="reaction-title">😢 Paglilipat ng Kalungkutan</div>
+                <div class="reaction-description">Pagbabago ng kalungkutan sa malikhaing pagsasalaysay at oportunidad sa personal na pag-unlad.</div>
+            </div>
+
+            <!-- Reaksiyon 4 -->
+            <div class="reaction-card" data-reaction="4">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">4️⃣</div>
+                <div class="reaction-title">🤝 Pag-neutralize ng Pangako</div>
+                <div class="reaction-description">Pagneutralisa ng kailangan na magpangako sa pamamagitan ng pagfokus sa sariling halaga at hinaharap na posibilidad.</div>
+            </div>
+
+            <!-- Reaksiyon 5 -->
+            <div class="reaction-card" data-reaction="5">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">5️⃣</div>
+                <div class="reaction-title">🌱 Paglulutong ng Pagtanggap</div>
+                <div class="reaction-description">Paggawa na lumaki ang bagong pananaw at relasyon sa lupaing emosyonal na masaganang.</div>
+            </div>
+
+            <!-- Reaksiyon 6 -->
+            <div class="reaction-card" data-reaction="6">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">6️⃣</div>
+                <div class="reaction-title">🚀 Reaksiyon ng Hinaharap</div>
+                <div class="reaction-description">Paggamit ng lakas ng pagtalon-talon sa pamamagitan ng pagtakda ng bagong layunin at pagtanggap ng hindi kilalang posibilidad.</div>
+            </div>
+
+            <!-- Reaksiyon 7 -->
+            <div class="reaction-card" data-reaction="7">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">7️⃣</div>
+                <div class="reaction-title">❤️ Pagbuo ng Sariling Pagmamahal</div>
+                <div class="reaction-description">Pagbuo ng mga molekula ng sariling pagmamahal na humahatak sa mas matatag na ugnayan ng relasyon.</div>
+            </div>
+
+            <!-- Reaksiyon 8 -->
+            <div class="reaction-card" data-reaction="8">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">8️⃣</div>
+                <div class="reaction-title">🔄 Pagputol ng Pattern</div>
+                <div class="reaction-description">Pagputol ng negatibong pattern ng relasyon sa pamamagitan ng pagpapakilala ng kamalayan sa pagpipilian.</div>
+            </div>
+
+            <!-- Reaksiyon 9 -->
+            <div class="reaction-card" data-reaction="9">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">9️⃣</div>
+                <div class="reaction-title">🎯 Pagkristalisasyon ng Malinaw</div>
+                <div class="reaction-description">Pagkristalisasyon ng malinaw tungkol sa kung ano talaga ang gusto mo sa isang kasama at relasyon.</div>
+            </div>
+
+            <!-- Reaksiyon 10 -->
+            <div class="reaction-card" data-reaction="10">
+                <div class="voice-indicator"></div>
+                <div class="reaction-number">🔟</div>
+                <div class="reaction-title">✨ Pag-alchemy ng Pagbabago</div>
+                <div class="reaction-description">Pag-alchemy ng nakaraang sakit sa karunungan na nagdudulot ng hinaharap na desisyon sa pag-ibig.</div>
+            </div>
+        </div>
+
+        <div class="summary-section">
+            <div class="voice-indicator" id="summaryVoice"></div>
+            <div class="summary-title">📜 Buong Formula ng Kimika 📜</div>
+            <div class="reaction-description" style="text-align: left;">
+                <strong>Pagbubuod:</strong> Ang 10 hakbang na proseso ng kimika ay nagbabago ng pagdurusa sa pagpapalakas. Sa pamamagitan ng sistematikong pagproseso ng emosyon sa pamamagitan ng pang-agham na metapor, nililikha mo ang espasyo para sa bagong pag-ibig na bumuo. Tandaan: lumipat mula sa nakaraan ay hindi tungkol sa pagkalimutan, kundi tungkol sa paglikha ng bagong istruktura ng molekula ng kaligayahan at koneksyon.
+            </div>
+        </div>
+
+        <footer>
+            Iklik ang kahit anong kard ng reaksiyon o pagbubuod para marinig ang paliwanag
+        </footer>
+    </div>
+
+    <script>
+        // Voice synthesis setup
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Reaksiyon na tinig na may AI na paliwanag
+        const reactionVoices = {
+            1: "Pagbabago ng Pagtanggi: Pagbubukod ng pagtanggi sa mga sangkap ng pagtanggap. Pagkilala kung ano ang tunay at kung ano ang pantasya.",
+            2: "Kumbustiyon ng Galit: Paggamit ng enerhiya ng galit sa produktibong gawain imbes na mapahamak na mga kaisipan.",
+            3: "Paglilipat ng Kalungkutan: Pagbabago ng kalungkutan sa malikhaing pagsasalaysay at oportunidad sa personal na pag-unlad.",
+            4: "Pag-neutralize ng Pangako: Pagneutralisa ng kailangan na magpangako sa pamamagitan ng pagfokus sa sariling halaga at hinaharap na posibilidad.",
+            5: "Paglulutong ng Pagtanggap: Paggawa na lumaki ang bagong pananaw at relasyon sa lupaing emosyonal na masaganang.",
+            6: "Reaksiyon ng Hinaharap: Paggamit ng lakas ng pagtalon-talon sa pamamagitan ng pagtakda ng bagong layunin at pagtanggap ng hindi kilalang posibilidad.",
+            7: "Pagbuo ng Sariling Pagmamahal: Pagbuo ng mga molekula ng sariling pagmamahal na humahatak sa mas matatag na ugnayan ng relasyon.",
+            8: "Pagputol ng Pattern: Pagputol ng negatibong pattern ng relasyon sa pamamagitan ng pagpapakilala ng kamalaman sa pagpipilian.",
+            9: "Pagkristalisasyon ng Malinaw: Pagkristalisasyon ng malinaw tungkol sa kung ano talaga ang gusto mo sa isang kasama at relasyon.",
+            10: "Pag-alchemy ng Pagbabago: Pag-alchemy ng nakaraang sakit sa karunungan na nagdudulot ng hinaharap na desisyon sa pag-ibig."
+        };
+
+        // Function to speak text
+        function speak(text, element) {
+            if (currentUtterance) {
+                synth.cancel();
+            }
+
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            
+            // Subukan na gumamit ng babaeng tinig kung magagamit
+            const voices = synth.getVoices();
+            const femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('Google UK English Female'));
+            
+            if (femaleVoice) {
+                currentUtterance.voice = femaleVoice;
+            } else if (voices.length > 0) {
+                currentUtterance.voice = voices[0];
+            }
+
+            currentUtterance.rate = 0.9;
+            currentUtterance.pitch = 1;
+            
+            currentUtterance.onstart = () => {
+                element.querySelector('.voice-indicator').classList.add('speaking');
+            };
+            
+            currentUtterance.onend = () => {
+                element.querySelector('.voice-indicator').classList.remove('speaking');
+                currentUtterance = null;
+            };
+            
+            synth.speak(currentUtterance);
+        }
+
+        // Magdagdag ng mga tagapakinig sa mga kard ng reaksiyon
+        document.querySelectorAll('.reaction-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const reactionNum = card.dataset.reaction;
+                speak(reactionVoices[reactionNum], card);
+            });
+        });
+
+        // Magdagdag ng tagapakinig sa bahaging pagbubuod
+        document.querySelector('.summary-section').addEventListener('click', () => {
+            const summaryText = "Buong Formula ng Kimika: Ang 10 hakbang na proseso ng kimika ay nagbabago ng pagdurusa sa pagpapalakas. Sa pamamagitan ng sistematikong pagproseso ng emosyon sa pamamagitan ng pang-agham na metapor, nililikha mo ang espasyo para sa bagong pag-ibig na bumuo. Tandaan: lumipat mula sa nakaraan ay hindi tungkol sa pagkalimutan, kundi tungkol sa paglikha ng bagong istruktura ng molekula ng kaligayahan at koneksyon.";
+            speak(summaryText, document.getElementById('summaryVoice').parentElement);
+        });
+
+        // Ilagay ang mga tinig pagkatapos iload ang pahina
+        setTimeout(() => {
+            if (synth.getVoices().length === 0) {
+                synth.onvoiceschanged = () => {};
+            }
+        }, 100);
+
+        // Magdagdag ng pag-navigate sa keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '1' && e.key <= '9') {
+                const num = parseInt(e.key);
+                const card = document.querySelector(`[data-reaction="${num}"]`);
+                if (card) card.click();
+            } else if (e.key === '0') {
+                document.querySelector('[data-reaction="10"]').click();
+            }
+        });
+    </script>
+</body>
+</html>
